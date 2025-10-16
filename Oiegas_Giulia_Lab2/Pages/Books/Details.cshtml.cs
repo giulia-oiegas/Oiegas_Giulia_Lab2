@@ -30,6 +30,8 @@ namespace Oiegas_Giulia_Lab2.Pages.Books
 
             Book = await _context.Book
                 .Include(b => b.Author) // Ensure Author is loaded
+                .Include(b => b.BookCategories) // Ensure BookCategories are loaded
+                .ThenInclude(bc => bc.Category) // Ensure each Category in BookCategories is loaded
                 .FirstOrDefaultAsync(m => m.ID == id);
 
             if (Book == null)

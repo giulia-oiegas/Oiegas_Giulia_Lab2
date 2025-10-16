@@ -20,13 +20,32 @@ namespace Oiegas_Giulia_Lab2.Pages.Books
         }
 
         public IList<Book> Book { get;set; } = default!;
+        public BookData BookD { get; set; }
+        public int BookID { get; set; }
+        public int CategoryID { get; set; }
 
-        public async Task OnGetAsync()
+        public async Task OnGetAsync(int? id, int? categoryID)
         {
-            Book = await _context.Book
+            BookD = new BookData();
+
+            var books = await _context.Book
                 .Include(b => b.Publisher)
-                .Include(b => b.Author) // Include the Author navigation property
+                .Include(b => b.Author)
+                .Include(b => b.BookCategories)
+                    .ThenInclude(b => b.Category)
+                .AsNoTracking()
+                .OrderBy(b => b.Title)
                 .ToListAsync();
+
+            BookD.Books = books;
+            Book = books; // <-- Add this line
+
+            if (id != null)
+            {
+                BookID = id.Value;
+                Book book = BookD.Books.Where(i => i.ID == id.Value).Single();
+                BookD.Categories = book.BookCategories.Select(s => s.Category);
+            }
         }
     }
 }
