@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "{id:int?}"
 @model Oiegas_Giulia_Lab2.Pages.Categories.IndexModel
 
 @{
@@ -20,12 +20,18 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.Category) {
-        <tr>
+@foreach (var item in Model.CategoryData.Categories) {
+            string selectedRow = "";
+            if (item.ID == Model.CategoryID)
+            {
+                selectedRow = "table-success";
+            }
+            <tr class="selectedRow">
             <td>
                 @Html.DisplayFor(modelItem => item.CategoryName)
             </td>
             <td>
+                <a asp-page="./Index" asp-route-id="@item.ID">Select</a> |
                 <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
                 <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
                 <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
@@ -34,3 +40,24 @@
 }
     </tbody>
 </table>
+
+<!-- @foreach (var item in Model.CategoryData.Categories)
+{
+    <tr>
+        <td>
+            <a asp-page="./Index" asp-route-id="@item.ID" class="btn btn-sm btn-primary">Select</a>
+        </td>
+        <td>@item.CategoryName</td>
+    </tr>
+} -->
+
+@if (Model.CategoryData.Books?.Any() == true)
+{
+    <h4>Books in this category</h4>
+    <ul>
+        @foreach (var book in Model.CategoryData.Books)
+        {
+            <li>@book.Title</li>
+        }
+    </ul>
+}

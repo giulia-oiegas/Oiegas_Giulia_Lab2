@@ -11,5 +11,6 @@
         }*/
 
         public string FullName => FirstName + " " + LastName;
+        public ICollection<Book>? Books { get; set; }
     }
 }
