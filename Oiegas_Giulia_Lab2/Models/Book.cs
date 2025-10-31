@@ -22,6 +22,7 @@ namespace Oiegas_Giulia_Lab2.Models
         public int? AuthorID { get; set; } // Foreign key (nullable if author is optional)
         public Author? Author { get; set; } // Navigation property
    
+        public ICollection<Borrowing>? Borrowings { get; set; } // Navigation property for one-to-many relationship
         public ICollection<BookCategory>? BookCategories { get; set; } // Navigation property for many-to-many relationship
     }
 }
